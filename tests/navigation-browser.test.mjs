@@ -50,6 +50,29 @@ test('late Websites response and unsaved editor navigation', {skip:!exe}, async(
   await page.waitForSelector('.unsaved',{state:'detached'});
   await click('[data-tab="sites"]');
   await page.waitForSelector('[data-action="manage-site:second"]');
+  await page.fill('#siteQuery','second.example');
+  assert.equal(await page.locator('.website:visible').count(),1);
+  await click('.website:visible summary');
+  assert.ok(await page.locator('[data-action="delete-site:second"]').isVisible());
+  await click('[data-action="site-files:second"]');
+  await page.waitForSelector('#v21Site');
+  assert.equal(await page.inputValue('#v21Site'),'second');
+  await click('#uploadPanel summary');
+  assert.ok(await page.locator('#v21Upload').isVisible());
+  await page.selectOption('#fileSort','size');
+  await click('[data-fm="edit"]');
+  await page.getByRole('button',{name:'Toàn màn hình'}).click();
+  assert.ok(await page.locator('#v21Editor.expanded').isVisible());
+  await page.getByRole('button',{name:'Thu nhỏ'}).click();
+  for(const width of [360,390,430,1280]){
+   await page.setViewportSize({width,height:844});
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+   if(width<701)await click('#moreNav');
+   for(const tab of ['domains','services','settings','databases','backups']){
+    assert.ok(await page.locator('[data-tab="'+tab+'"]').isVisible(),tab);
+   }
+   if(width<701)await click('#moreNav');
+  }
   assert.equal(dialogs.length,4);
   assert.deepEqual(errors,[]);
  }finally{await browser.close();server.closeAllConnections();await new Promise(r=>server.close(r));}

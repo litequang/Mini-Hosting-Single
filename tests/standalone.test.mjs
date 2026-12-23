@@ -30,7 +30,7 @@ test('original site/file functions and independent Host vhost',async()=>{
  assert.throws(()=>sites.writeSiteFile(a.slug,'../outside',Buffer.from('bad')),/Invalid path/);
  assert.match(system.nginxConf(a),/server_name demo.example.com/);assert.doesNotMatch(system.nginxConf(a),/authority|worker|lease/i);
  await assert.rejects(()=>sites.addSite({slug:'other-web',hostname:a.hostname}),/already exists/);
- await assert.rejects(()=>sites.addSite({slug:'unsafe-web',hostname:'bad; include evil'}),/Invalid/);
+ await assert.rejects(()=>sites.addSite({slug:'unsafe-web',hostname:'bad; include evil'}),{message:'SITE_HOSTNAME_INVALID'});
 });
 test('RS256 Access validation: correct, wrong audience, expired, tampered, missing',async()=>{
  const {verifyAccess}=await import('../panel/src/remote-access.mjs');
@@ -50,7 +50,8 @@ test('real local HTTP Panel: password, session, Host, CSRF, site/files, no outbo
  const server=net.createServer();await new Promise(r=>server.listen(0,'127.0.0.1',r));const port=server.address().port;await new Promise(r=>server.close(r));
  const password=crypto.randomBytes(24).toString('base64url');security.setPassword(password);
  const preload=path.join(temp,'no-network.mjs');fs.writeFileSync(preload,"globalThis.fetch=async()=>{throw Error('OUTBOUND_FETCH_FORBIDDEN');};\n");
- const child=spawn(process.execPath,['--import',pathToFileURL(preload).href,path.join(root,'panel/src/server.mjs')],{env:{...process.env,MHS_PORT:String(port)},stdio:['ignore','pipe','pipe']});
+ const child=spawn(process.execPath,['--import',pathToFileURL(preload).href,path.join(root,'panel/src/server.mjs')],{env:{...process.env,MHS_PORT:String(port),MHS_REMOTE_PANEL_PORT:'0'},stdio:['ignore','pipe','pipe']});
+ const closed=new Promise(resolve=>child.once('close',resolve));
  let output='';child.stdout.on('data',d=>output+=d);child.stderr.on('data',d=>output+=d);
  const call=(route,{method='GET',body,headers={}}={})=>new Promise((resolve,reject)=>{const bytes=body===undefined?null:Buffer.from(JSON.stringify(body));const req=http.request({hostname:'127.0.0.1',port,path:route,method,headers:{...headers,...(bytes?{'content-type':'application/json','content-length':bytes.length}:{})}},res=>{let b='';res.on('data',d=>b+=d);res.on('end',()=>{let data;try{data=JSON.parse(b);}catch{data=b;}resolve({status:res.statusCode,headers:res.headers,data});});});req.on('error',reject);req.end(bytes);});
  try{
@@ -69,7 +70,7 @@ test('real local HTTP Panel: password, session, Host, CSRF, site/files, no outbo
   assert.equal((await call('/api/logout',{method:'POST',headers})).status,200);
   assert.equal((await call('/api/sites',{headers})).status,401);
   assert.doesNotMatch(output,/OUTBOUND_FETCH_FORBIDDEN/);assert.ok(!output.includes(password));
- }finally{child.kill();await new Promise(r=>child.once('close',r));}
+ }finally{child.kill();await closed;}
 });
 test('runtime source has no Cluster endpoints or outgoing orchestration modules',()=>{
  for(const p of ['panel/src/server.mjs','panel/src/system.mjs','panel/public/app.js']){

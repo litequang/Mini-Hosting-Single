@@ -1,3 +1,7 @@
+## RC22 mobile Panel
+
+Local PC checks passed with Chromium and Restic 0.18.1. All 83 tests passed, including 512 MiB Tus, 90 MiB SQL, deployment recovery and site creation. Checked all nine tabs at 360, 390, 430 and 1280 px with a synthetic site. Physical Android, reboot and live Cloudflare acceptance remain separate.
+
 ## RC21
 
 Local Chromium regression coverage for delayed domain status and unsaved editor navigation. Android acceptance pending.

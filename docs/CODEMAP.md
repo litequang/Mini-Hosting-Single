@@ -1,3 +1,7 @@
+RC22 navigation and site cards live in panel/public/index.html, app.js and style.css.
+Files editing, sorting and upload controls remain in files-v21.js.
+tests/navigation-browser.test.mjs checks late responses, draft guards, responsive menus and editor controls.
+
 RC20: app.js clears Files immediately before loading registry, tracks Files and
 navigation generations and captures site/path per render. files-v21.js checks
 isCurrent after list HTTP before mounting controls. unzip-ui.test delays registry

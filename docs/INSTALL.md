@@ -1,3 +1,9 @@
+# Mini Hosting Single 2.1 RC22
+
+Bản mới nhất dùng gói `releases/mhs-2.1.0-rc.22.mhs.gz` và bộ cài `releases/install-2.1.0-rc.22.sh`.
+Đối chiếu SHA-256 với [manifest RC22](../releases/2.1.0-rc.22.json). Các lệnh cũ ở dưới vẫn ghim bản cũ.
+Sau nâng cấp hãy tải lại Panel để nhận giao diện mới. Thiết bị Android cần nghiệm thu riêng.
+
 # Mini Hosting Single 2.1 RC21
 
 Use the matching installer and checksums in releases/2.1.0-rc.21.json. Older commands below remain pinned.

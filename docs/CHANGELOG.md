@@ -1,3 +1,10 @@
+## MHS 2.1.0-rc.22
+
+- Điện thoại rộng tối đa 700 px dùng thanh điều hướng dưới cùng. Chọn Thêm để mở Database, Dịch vụ, Backup, Cloudflare, Cài đặt và đăng xuất.
+- Tổng quan hiển thị trạng thái tiến trình và thời điểm bản sao đã xác minh gần nhất trên máy. Monitor giữ tối đa 60 mẫu khi xem Tổng quan hoặc Monitor. Dữ liệu nằm trong bộ nhớ của trang, không ghi lịch sử lên điện thoại.
+- Websites có tìm kiếm, lọc loại và trạng thái DNS. Thao tác khác chứa cấu hình, cài WordPress, sao lưu, khôi phục và xóa khi áp dụng.
+- Files thu gọn tải lên trên điện thoại, bổ sung sắp xếp, menu từng mục và chỉnh sửa toàn màn hình. Bản nháp chưa lưu có cảnh báo từ RC21 và không được lưu vào bộ nhớ trình duyệt.
+
 ## RC21
 
 Protect unsaved CodeMirror and .env edits, isolate late navigation responses and repair Files labels.
