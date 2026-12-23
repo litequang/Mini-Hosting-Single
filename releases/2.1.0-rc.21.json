@@ -1,0 +1,10 @@
+{
+  "project": "MHS",
+  "version": "2.1.0-rc.21",
+  "sourceCommit": "93f47ab589f4f380f613b3df8d0b5dfa4252873d",
+  "archive": "mhs-2.1.0-rc.21.mhs.gz",
+  "archiveSha256": "adaac2e6792ad0b08bddebb73ae8d2fbb998741843cad501417c51b3d910943e",
+  "bootstrap": "install-2.1.0-rc.21.sh",
+  "bootstrapSha256": "0e91dff000f2b87ed9e61141d4118b94ae370e730941f2434c62c39df7dc9ba7",
+  "physicalAcceptance": "NOT_RUN"
+}
