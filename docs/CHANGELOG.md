@@ -1,3 +1,7 @@
+## RC21
+
+Protect unsaved CodeMirror and .env edits, isolate late navigation responses and repair Files labels.
+
 # MHS 2.1.0-rc.20
 
 - Remove old Files upload/actions synchronously when switching site/directory,

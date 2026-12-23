@@ -1,7 +1,7 @@
-- Unzip takes several attempts or seems unresponsive: RC19 uses Files ? Gi?i n?n
-  ? leave destination blank for site root ? Xem tr??c ZIP ? choose keep/overwrite
-  for existing files ? Gi?i n?n. Wait for the persistent success result, then
-  Xem danh s?ch file m?i. Check ??c l?i tr?ng th?i after a lost connection before
+- Unzip takes several attempts or seems unresponsive: RC19 uses Files → Giải nén
+  → leave destination blank for site root → Xem trước ZIP → choose keep/overwrite
+  for existing files → Giải nén. Wait for the persistent success result, then
+  Xem danh sách file mới. Check Đọc lại trạng thái after a lost connection before
   starting another operation. ZIP with a dist/ wrapper keeps that wrapper.
 - Creation appears to do nothing: RC19 shows input errors/busy state in the form,
   accepts a pasted root URL or uppercase hostname, and refreshes Websites as soon

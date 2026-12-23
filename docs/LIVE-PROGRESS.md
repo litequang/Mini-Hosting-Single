@@ -1,3 +1,7 @@
+## RC21
+
+Local Chromium regression coverage for delayed domain status and unsaved editor navigation. Android acceptance pending.
+
 ## 11 November 2026 ? RC20 closes native-discovered Files site-switch race
 
 RC19 immutable source/package/commit+tag SHA and source upgrade PASS on Honor X7B.

@@ -1,3 +1,7 @@
+# Mini Hosting Single 2.1 RC21
+
+Use the matching installer and checksums in releases/2.1.0-rc.21.json. Older commands below remain pinned.
+
 # Install Mini Hosting Single 2.1 RC20
 
 RC20 retains guided unzip/creation and closes the Files site-switch upload race.
